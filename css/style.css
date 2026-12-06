@@ -1,0 +1,240 @@
+
+/* palet,typografia */
+:root {
+  --brown: #4a2c1a;
+  --brown-light: #7b4a2d;
+  --cream: #f6efe3;
+  --cream-dark: #ebdfca;
+  --green: #4f6b45;
+  --ink: #2b1d14;
+  --gold: #d9b77e;
+
+  --font-serif: "Playfair Display", Georgia, "Times New Roman", serif;
+  --font-sans: "Inter", "Helvetica Neue", Arial, sans-serif;
+
+  --space: 1rem;
+  --radius: 6px;
+  --transition: 0.25s ease;
+}
+
+/* reset i dziedziczenie*/
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-sans);
+  font-size: 1rem;
+  line-height: 1.6;
+  color: var(--ink);
+  background-color: var(--cream);
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+
+a {
+  color: inherit;
+}
+
+h1, h2, h3 {
+  font-family: var(--font-serif);
+  font-weight: 700;
+  color: var(--brown);
+  line-height: 1.15;
+}
+
+h1 { font-size: clamp(2.25rem, 5vw, 3.5rem); }
+h2 { font-size: clamp(1.75rem, 3.5vw, 2.125rem); }
+h3 { font-size: 1.25rem; }
+
+/* Dekoracyjna linia  */
+.section h2 {
+  position: relative;
+  padding-bottom: 0.9rem;
+  margin-bottom: 2rem;
+}
+
+.section h2::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 70px;
+  height: 3px;
+  background-color: var(--green);
+}
+
+.section h2.visually-hidden::before { display: none; }
+
+/*Dostępnossc */
+.skip-link {
+  position: absolute;
+  left: 1rem;
+  top: -4rem;
+  z-index: 100;
+  padding: 0.6rem 1rem;
+  background: var(--green);
+  color: #fff;
+  border-radius: var(--radius);
+  transition: top var(--transition);
+}
+
+.skip-link:focus { top: 1rem; }
+
+:focus-visible {
+  outline: 3px solid var(--gold);
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * { transition: none !important; animation: none !important; }
+}
+
+/* uklad ogolny strony*/
+.container {
+  width: 100%;
+  max-width: 1200px;
+  margin-inline: auto;
+  padding-inline: 1.25rem;
+}
+
+.section { padding-block: 3.5rem; }
+.section--alt { background-color: var(--cream-dark); }
+
+.page-head {
+  padding-block: 3rem 2rem;
+  background-color: var(--cream-dark);
+}
+
+.hero { padding-block: 4.5rem; }
+.hero p { max-width: 32rem; font-size: 1.125rem; }
+
+/*  Nawigacja*/
+.site-header {
+  background-color: var(--brown);
+  color: var(--cream);
+  position: sticky;
+  top: 0;
+  z-index: 50;
+}
+
+.navbar-ziarno {
+  max-width: 1200px;
+  margin-inline: auto;
+  padding: 0 1.25rem;
+  min-height: 72px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.logo {
+  font-family: var(--font-serif);
+  font-size: 1.75rem;
+  font-weight: 700;
+  color: var(--cream);
+  text-decoration: none;
+  margin: 0;
+}
+
+.nav-links {
+  display: flex;
+  gap: 2rem;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.nav-links a {
+  display: inline-block;
+  padding-block: 0.25rem;
+  color: var(--cream);
+  text-decoration: none;
+  font-size: 0.95rem;
+  border-bottom: 2px solid transparent;
+  transition: border-color var(--transition), color var(--transition);
+}
+
+.nav-links a:hover,
+.nav-links a[aria-current="page"] {
+  border-bottom-color: var(--gold);
+  color: #fff;
+}
+
+/* Przycisk hamburger widoczny tylko na telefonie */
+.nav-toggle {
+  display: none;
+  flex-direction: column;
+  gap: 5px;
+  padding: 0.5rem;
+  background: none;
+  border: 0;
+  cursor: pointer;
+}
+
+.nav-toggle__bar {
+  display: block;
+  width: 26px;
+  height: 3px;
+  border-radius: 2px;
+  background-color: var(--cream);
+}
+
+/*  Stopka */
+.site-footer {
+  background-color: var(--brown);
+  color: var(--cream);
+  padding: 2.5rem 0 1.25rem;
+  font-size: 0.9rem;
+}
+
+.footer-inner {
+  display: flex;
+  justify-content: space-between;
+  gap: 2rem;
+}
+
+.footer-title {
+  font-family: var(--font-serif);
+  font-size: 1rem;
+  color: var(--gold);
+  margin-bottom: 0.5rem;
+}
+
+.site-footer address { margin: 0; font-style: normal; }
+.site-footer a { text-decoration: none; }
+.site-footer a:hover { text-decoration: underline; }
+
+.copyright {
+  margin: 1.5rem 0 0;
+  text-align: center;
+  font-size: 0.75rem;
+  opacity: 0.6;
+}
+
+/*  Respons */
+@media (max-width: 767.98px) {
+  .nav-toggle { display: flex; }
+
+  .nav-links {
+    display: none;
+    flex-direction: column;
+    gap: 0;
+    width: 100%;
+    padding-bottom: 1rem;
+  }
+
+  .nav-links.is-open { display: flex; }
+  .nav-links a { display: block; padding-block: 0.75rem; }
+
+  .hero { padding-block: 2.5rem; }
+  .footer-inner { flex-direction: column; gap: 1.25rem; }
+}
