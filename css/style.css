@@ -1,5 +1,8 @@
+/* ==========================================================
+   Palarnia Ziarno – style bazowe (etap 2: fundamenty)
+   ========================================================== */
 
-/* palet,typografia */
+/* ---------- Zmienne: paleta i typografia ---------- */
 :root {
   --brown: #4a2c1a;
   --brown-light: #7b4a2d;
@@ -17,7 +20,7 @@
   --transition: 0.25s ease;
 }
 
-/* reset i dziedziczenie*/
+/* ---------- Reset i dziedziczenie ---------- */
 *,
 *::before,
 *::after {
@@ -43,6 +46,11 @@ a {
   color: inherit;
 }
 
+/* Płynne przewijanie do sekcji (z uwzględnieniem sticky nawigacji) */
+html { scroll-behavior: smooth; }
+[id] { scroll-margin-top: 90px; }
+
+/* ---------- Typografia ---------- */
 h1, h2, h3 {
   font-family: var(--font-serif);
   font-weight: 700;
@@ -54,7 +62,7 @@ h1 { font-size: clamp(2.25rem, 5vw, 3.5rem); }
 h2 { font-size: clamp(1.75rem, 3.5vw, 2.125rem); }
 h3 { font-size: 1.25rem; }
 
-/* Dekoracyjna linia  */
+/* Dekoracyjna linia pod nagłówkami sekcji (pseudoelement) */
 .section h2 {
   position: relative;
   padding-bottom: 0.9rem;
@@ -73,7 +81,46 @@ h3 { font-size: 1.25rem; }
 
 .section h2.visually-hidden::before { display: none; }
 
-/*Dostępnossc */
+/* ---------- Przyciski ---------- */
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-top: 1.75rem;
+}
+
+.btn-ziarno {
+  display: inline-block;
+  padding: 0.85rem 1.75rem;
+  background-color: var(--green);
+  border: 2px solid var(--green);
+  border-radius: var(--radius);
+  color: #fff;
+  font-weight: 600;
+  text-decoration: none;
+  transition: background-color var(--transition), color var(--transition),
+    transform var(--transition), box-shadow var(--transition);
+}
+
+.btn-ziarno:hover {
+  background-color: var(--brown);
+  border-color: var(--brown);
+  transform: translateY(-2px);
+  box-shadow: 0 6px 14px rgba(74, 44, 26, 0.25);
+}
+
+.btn-ziarno--outline {
+  background-color: transparent;
+  border-color: var(--brown);
+  color: var(--brown);
+}
+
+.btn-ziarno--outline:hover {
+  background-color: var(--brown);
+  color: var(--cream);
+}
+
+/* ---------- Dostępność ---------- */
 .skip-link {
   position: absolute;
   left: 1rem;
@@ -97,7 +144,7 @@ h3 { font-size: 1.25rem; }
   * { transition: none !important; animation: none !important; }
 }
 
-/* uklad ogolny strony*/
+/* ---------- Układ ogólny ---------- */
 .container {
   width: 100%;
   max-width: 1200px;
@@ -116,7 +163,7 @@ h3 { font-size: 1.25rem; }
 .hero { padding-block: 4.5rem; }
 .hero p { max-width: 32rem; font-size: 1.125rem; }
 
-/*  Nawigacja*/
+/* ---------- Nawigacja (Flexbox) ---------- */
 .site-header {
   background-color: var(--brown);
   color: var(--cream);
@@ -169,7 +216,7 @@ h3 { font-size: 1.25rem; }
   color: #fff;
 }
 
-/* Przycisk hamburger widoczny tylko na telefonie */
+/* Przycisk hamburger – widoczny tylko na telefonie */
 .nav-toggle {
   display: none;
   flex-direction: column;
@@ -188,7 +235,7 @@ h3 { font-size: 1.25rem; }
   background-color: var(--cream);
 }
 
-/*  Stopka */
+/* ---------- Stopka (Flexbox) ---------- */
 .site-footer {
   background-color: var(--brown);
   color: var(--cream);
@@ -220,7 +267,7 @@ h3 { font-size: 1.25rem; }
   opacity: 0.6;
 }
 
-/*  Respons */
+/* ---------- Responsywność ---------- */
 @media (max-width: 767.98px) {
   .nav-toggle { display: flex; }
 
