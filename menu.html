@@ -31,13 +31,128 @@
   </header>
 
   <main id="main">
-    <section class="page-head"><div class="container"><h1>Menu</h1></div></section>
+    <section class="page-head" aria-labelledby="menu-h1">
+      <div class="container">
+        <h1 id="menu-h1">Menu</h1>
+        <p class="lead-text">Wybierz ziarna do domu. Kliknij „Szczegóły”, aby poznać pochodzenie i nuty smakowe.</p>
+      </div>
+    </section>
+
     <section class="section" aria-labelledby="menu-title">
       <div class="container">
         <h2 id="menu-title" class="visually-hidden">Lista kaw</h2>
-        <!-- TODO (etap 4): karty kaw + modal Bootstrap -->
+        <div class="filters" role="group" aria-label="Filtruj kawy według rodzaju">
+          <button type="button" class="filter-btn is-active" data-filtr="wszystkie" aria-pressed="true">Wszystkie</button>
+          <button type="button" class="filter-btn" data-filtr="espresso" aria-pressed="false">Espresso</button>
+          <button type="button" class="filter-btn" data-filtr="filtr" aria-pressed="false">Filtr</button>
+          <button type="button" class="filter-btn" data-filtr="uniwersalna" aria-pressed="false">Uniwersalne</button>
+        </div>
+        <p class="visually-hidden" id="licznik" aria-live="polite"></p>
+        <div class="grid-kawy">
+          <article class="card-kawa" data-kategoria="filtr">
+            <img src="img/kawa-etiopia.svg" width="600" height="400" alt="Ziarna kawy Etiopia Yirgacheffe" loading="lazy">
+            <div class="card-kawa__body">
+              <h3>Etiopia Yirgacheffe</h3>
+              <p>Jaśmin, bergamotka, brzoskwinia.</p>
+              <span class="tag">Filtr · jasne</span>
+              <p class="price">42 zł / 250 g</p>
+              <button type="button" class="btn-ziarno btn-ziarno--small" data-bs-toggle="modal" data-bs-target="#kawaModal"
+                data-nazwa="Etiopia Yirgacheffe" data-region="Yirgacheffe, Etiopia" data-wysokosc="1900 m n.p.m." data-obrobka="myta" data-nuty="jaśmin, bergamotka, brzoskwinia" data-cena="42 zł / 250 g"
+                data-img="img/kawa-etiopia.svg" data-alt="Ziarna kawy Etiopia Yirgacheffe">Szczegóły</button>
+            </div>
+          </article>
+          <article class="card-kawa" data-kategoria="espresso">
+            <img src="img/kawa-brazylia.svg" width="600" height="400" alt="Ziarna kawy Brazylia Santos" loading="lazy">
+            <div class="card-kawa__body">
+              <h3>Brazylia Santos</h3>
+              <p>Czekolada, orzechy, karmel.</p>
+              <span class="tag">Espresso · średnie</span>
+              <p class="price">36 zł / 250 g</p>
+              <button type="button" class="btn-ziarno btn-ziarno--small" data-bs-toggle="modal" data-bs-target="#kawaModal"
+                data-nazwa="Brazylia Santos" data-region="Santos, Brazylia" data-wysokosc="1100 m n.p.m." data-obrobka="naturalna" data-nuty="czekolada, orzechy, karmel" data-cena="36 zł / 250 g"
+                data-img="img/kawa-brazylia.svg" data-alt="Ziarna kawy Brazylia Santos">Szczegóły</button>
+            </div>
+          </article>
+          <article class="card-kawa" data-kategoria="uniwersalna">
+            <img src="img/kawa-kolumbia.svg" width="600" height="400" alt="Ziarna kawy Kolumbia Huila" loading="lazy">
+            <div class="card-kawa__body">
+              <h3>Kolumbia Huila</h3>
+              <p>Czerwone jabłko, kakao, trzcina.</p>
+              <span class="tag">Uniwersalna</span>
+              <p class="price">39 zł / 250 g</p>
+              <button type="button" class="btn-ziarno btn-ziarno--small" data-bs-toggle="modal" data-bs-target="#kawaModal"
+                data-nazwa="Kolumbia Huila" data-region="Huila, Kolumbia" data-wysokosc="1700 m n.p.m." data-obrobka="myta" data-nuty="czerwone jabłko, kakao, trzcina cukrowa" data-cena="39 zł / 250 g"
+                data-img="img/kawa-kolumbia.svg" data-alt="Ziarna kawy Kolumbia Huila">Szczegóły</button>
+            </div>
+          </article>
+          <article class="card-kawa" data-kategoria="filtr">
+            <img src="img/kawa-kenia.svg" width="600" height="400" alt="Ziarna kawy Kenia AA" loading="lazy">
+            <div class="card-kawa__body">
+              <h3>Kenia AA</h3>
+              <p>Czarna porzeczka, grejpfrut.</p>
+              <span class="tag">Filtr · jasne</span>
+              <p class="price">46 zł / 250 g</p>
+              <button type="button" class="btn-ziarno btn-ziarno--small" data-bs-toggle="modal" data-bs-target="#kawaModal"
+                data-nazwa="Kenia AA" data-region="Nyeri, Kenia" data-wysokosc="1800 m n.p.m." data-obrobka="myta" data-nuty="czarna porzeczka, grejpfrut, brązowy cukier" data-cena="46 zł / 250 g"
+                data-img="img/kawa-kenia.svg" data-alt="Ziarna kawy Kenia AA">Szczegóły</button>
+            </div>
+          </article>
+          <article class="card-kawa" data-kategoria="espresso">
+            <img src="img/kawa-gwatemala.svg" width="600" height="400" alt="Ziarna kawy Gwatemala Antigua" loading="lazy">
+            <div class="card-kawa__body">
+              <h3>Gwatemala Antigua</h3>
+              <p>Orzech, toffi, pomarańcza.</p>
+              <span class="tag">Espresso · średnie</span>
+              <p class="price">38 zł / 250 g</p>
+              <button type="button" class="btn-ziarno btn-ziarno--small" data-bs-toggle="modal" data-bs-target="#kawaModal"
+                data-nazwa="Gwatemala Antigua" data-region="Antigua, Gwatemala" data-wysokosc="1500 m n.p.m." data-obrobka="myta" data-nuty="orzech, toffi, pomarańcza" data-cena="38 zł / 250 g"
+                data-img="img/kawa-gwatemala.svg" data-alt="Ziarna kawy Gwatemala Antigua">Szczegóły</button>
+            </div>
+          </article>
+          <article class="card-kawa" data-kategoria="uniwersalna">
+            <img src="img/kawa-blend.svg" width="600" height="400" alt="Ziarna kawy Blend Ziarno" loading="lazy">
+            <div class="card-kawa__body">
+              <h3>Blend Ziarno</h3>
+              <p>Nasza sygnatura: kakao i wiśnia.</p>
+              <span class="tag">Uniwersalna · blend</span>
+              <p class="price">34 zł / 250 g</p>
+              <button type="button" class="btn-ziarno btn-ziarno--small" data-bs-toggle="modal" data-bs-target="#kawaModal"
+                data-nazwa="Blend Ziarno" data-region="Mieszanka: Brazylia, Kolumbia, Etiopia" data-wysokosc="różne" data-obrobka="mieszana" data-nuty="kakao, wiśnia, karmel" data-cena="34 zł / 250 g"
+                data-img="img/kawa-blend.svg" data-alt="Ziarna kawy Blend Ziarno">Szczegóły</button>
+            </div>
+          </article>
+        </div>
       </div>
     </section>
+
+    <!-- Modal Bootstrap: szczegóły wybranej kawy (wypełniany w js/main.js) -->
+    <div class="modal fade" id="kawaModal" tabindex="-1" aria-labelledby="kawaModalLabel" aria-hidden="true">
+      <div class="modal-dialog modal-dialog-centered modal-lg">
+        <div class="modal-content">
+          <div class="modal-header">
+            <h2 class="modal-title" id="kawaModalLabel">Kawa</h2>
+            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Zamknij"></button>
+          </div>
+          <div class="modal-body">
+            <div class="row g-4 align-items-center">
+              <div class="col-md-6"><img id="modal-img" class="img-fluid rounded" src="" alt=""></div>
+              <div class="col-md-6">
+                <dl class="row mb-3">
+                  <dt class="col-5">Region</dt><dd class="col-7" id="modal-region"></dd>
+                  <dt class="col-5">Wysokość</dt><dd class="col-7" id="modal-wysokosc"></dd>
+                  <dt class="col-5">Obróbka</dt><dd class="col-7" id="modal-obrobka"></dd>
+                  <dt class="col-5">Nuty smakowe</dt><dd class="col-7" id="modal-nuty"></dd>
+                </dl>
+                <p class="price" id="modal-cena"></p>
+              </div>
+            </div>
+          </div>
+          <div class="modal-footer">
+            <button type="button" class="btn-ziarno btn-ziarno--outline" data-bs-dismiss="modal">Zamknij</button>
+          </div>
+        </div>
+      </div>
+    </div>
   </main>
 
   <footer class="site-footer">
