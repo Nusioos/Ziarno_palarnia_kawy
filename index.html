@@ -32,32 +32,112 @@
 
   <main id="main">
     <section class="hero" aria-labelledby="hero-title">
-      <div class="container">
-        <h1 id="hero-title">Kawa palona z uwagą</h1>
-        <p>Małopartiowa palarnia specialty. Ziarna prosto od plantatorów, palone co tydzień na miejscu.</p>
-        <div class="hero-actions">
-          <a class="btn-ziarno" href="menu.html">Zobacz menu</a>
-          <a class="btn-ziarno btn-ziarno--outline" href="#rezerwacja">Zarezerwuj stolik</a>
+      <div class="container hero-grid">
+        <div class="hero-text">
+          <h1 id="hero-title">Kawa palona z uwagą</h1>
+          <p>Małopartiowa palarnia specialty. Ziarna prosto od plantatorów, palone co tydzień na miejscu.</p>
+          <div class="hero-actions">
+            <a class="btn-ziarno" href="menu.html">Zobacz menu</a>
+            <a class="btn-ziarno btn-ziarno--outline" href="#rezerwacja">Zarezerwuj stolik</a>
+          </div>
         </div>
-        <!-- TODO (etap 3): zdjęcie hero -->
+        <img class="hero-img" src="img/hero.svg" width="900" height="700" alt="Świeżo palone ziarna kawy na brązowym tle">
       </div>
     </section>
+
     <section class="section section--alt" aria-labelledby="polecane-title">
       <div class="container">
         <h2 id="polecane-title">Polecane ziarna</h2>
-        <!-- TODO (etap 3): siatka kart produktów (CSS Grid) -->
+        <div class="grid-kawy">
+          <article class="card-kawa">
+            <img src="img/kawa-etiopia.svg" width="600" height="400" alt="Ziarna kawy Etiopia Yirgacheffe" loading="lazy">
+            <div class="card-kawa__body">
+              <h3>Etiopia Yirgacheffe</h3>
+              <p>Jaśmin, bergamotka, brzoskwinia.</p>
+              <span class="tag">Filtr · jasne</span>
+              <p class="price">42 zł / 250 g</p>
+            </div>
+          </article>
+          <article class="card-kawa">
+            <img src="img/kawa-brazylia.svg" width="600" height="400" alt="Ziarna kawy Brazylia Santos" loading="lazy">
+            <div class="card-kawa__body">
+              <h3>Brazylia Santos</h3>
+              <p>Czekolada, orzechy, karmel.</p>
+              <span class="tag">Espresso · średnie</span>
+              <p class="price">36 zł / 250 g</p>
+            </div>
+          </article>
+          <article class="card-kawa">
+            <img src="img/kawa-kolumbia.svg" width="600" height="400" alt="Ziarna kawy Kolumbia Huila" loading="lazy">
+            <div class="card-kawa__body">
+              <h3>Kolumbia Huila</h3>
+              <p>Czerwone jabłko, kakao, trzcina.</p>
+              <span class="tag">Uniwersalna</span>
+              <p class="price">39 zł / 250 g</p>
+            </div>
+          </article>
+        </div>
+        <p class="more-link"><a href="menu.html">Zobacz całe menu →</a></p>
       </div>
     </section>
+
     <section class="section" aria-labelledby="historia-title">
-      <div class="container">
-        <h2 id="historia-title">Nasza historia</h2>
-        <!-- TODO (etap 3): tekst + zdjęcie -->
+      <div class="container historia">
+        <img src="img/historia.svg" width="800" height="600" alt="Ziarna kawy w naszej palarni" loading="lazy">
+        <div>
+          <h2 id="historia-title">Nasza historia</h2>
+          <p>Zaczęliśmy w garażu z jednym palarnikiem. Dziś, wspólnie z kawiarnią, tworzymy miejsce dla ludzi, którzy lubią pić dobrą kawę i wiedzieć, skąd pochodzi.</p>
+          <a class="btn-ziarno btn-ziarno--outline" href="o-nas.html">Poznaj nas</a>
+        </div>
       </div>
     </section>
+
     <section class="section section--alt" id="rezerwacja" aria-labelledby="rezerwacja-title">
       <div class="container">
         <h2 id="rezerwacja-title">Zarezerwuj stolik</h2>
-        <!-- TODO (etap 4): formularz Bootstrap -->
+        <div class="alert alert-success d-none" id="rezerwacja-ok" role="status">Dziękujemy! Rezerwacja została wysłana, odezwiemy się, by ją potwierdzić.</div>
+        <form class="needs-validation" id="rezerwacja-form" novalidate>
+          <div class="row g-3">
+            <div class="col-md-6">
+              <label for="imie" class="form-label">Imię</label>
+              <input type="text" class="form-control" id="imie" name="imie" autocomplete="given-name" required>
+              <div class="invalid-feedback">Podaj imię.</div>
+            </div>
+            <div class="col-md-6">
+              <label for="email" class="form-label">E-mail</label>
+              <input type="email" class="form-control" id="email" name="email" autocomplete="email" required>
+              <div class="invalid-feedback">Podaj poprawny adres e-mail.</div>
+            </div>
+            <div class="col-md-4">
+              <label for="data" class="form-label">Data</label>
+              <input type="date" class="form-control" id="data" name="data" required>
+              <div class="invalid-feedback">Wybierz datę.</div>
+            </div>
+            <div class="col-md-4">
+              <label for="godzina" class="form-label">Godzina</label>
+              <select class="form-select" id="godzina" name="godzina" required>
+                <option value="" selected disabled>Wybierz…</option>
+                <option>10:00</option><option>12:00</option><option>14:00</option><option>16:00</option><option>18:00</option>
+              </select>
+              <div class="invalid-feedback">Wybierz godzinę.</div>
+            </div>
+            <div class="col-md-4">
+              <label for="osoby" class="form-label">Liczba osób</label>
+              <select class="form-select" id="osoby" name="osoby" required>
+                <option value="" selected disabled>Wybierz…</option>
+                <option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option>
+              </select>
+              <div class="invalid-feedback">Wybierz liczbę osób.</div>
+            </div>
+            <div class="col-12">
+              <label for="uwagi" class="form-label">Uwagi (opcjonalnie)</label>
+              <textarea class="form-control" id="uwagi" name="uwagi" rows="3"></textarea>
+            </div>
+            <div class="col-12">
+              <button type="submit" class="btn-ziarno">Rezerwuj</button>
+            </div>
+          </div>
+        </form>
       </div>
     </section>
   </main>
