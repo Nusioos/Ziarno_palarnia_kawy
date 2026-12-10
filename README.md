@@ -140,12 +140,6 @@ ziarno/
 
 ---
 
-## Uwagi
-
-- Formularze (rezerwacja, kontakt) walidują dane po stronie przeglądarki; nie wysyłają ich na serwer.
-- Dane kontaktowe i adres są przykładowe.
-- Zdjęcia: *(uzupełnij autora i źródło, np. Unsplash / Pexels)*
-
 ## Autor
 
 Projekt indywidualny – Techniki WWW, 2026.
