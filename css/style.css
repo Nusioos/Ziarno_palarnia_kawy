@@ -148,6 +148,35 @@ h3 { font-size: 1.25rem; }
 
 .timeline h3 { margin-bottom: 0.4rem; }
 
+/* ---------- Kontakt ---------- */
+.kontakt-grid {
+  display: grid;
+  grid-template-columns: 3fr 2fr;
+  gap: 3rem;
+  align-items: start;
+}
+
+aside address { margin-bottom: 1.5rem; font-style: normal; line-height: 1.8; }
+aside a { color: var(--green); font-weight: 600; text-underline-offset: 3px; transition: color var(--transition); }
+aside a:hover { color: var(--brown); }
+
+.godziny { margin: 0.5rem 0 1.5rem; }
+.godziny div { display: flex; justify-content: space-between; gap: 1rem; padding: 0.4rem 0; border-bottom: 1px solid #d8c9b0; }
+.godziny dt { font-weight: 400; }
+.godziny dd { margin: 0; font-weight: 600; }
+
+.mapa { width: 100%; height: 260px; border: 0; border-radius: var(--radius); }
+
+#kontakt-form .form-label,
+#rezerwacja-form .form-label { font-weight: 600; font-size: 0.875rem; }
+#kontakt-form .form-control,
+#kontakt-form .form-select { border-color: #c9b79d; border-radius: var(--radius); }
+#kontakt-form .form-control:focus,
+#kontakt-form .form-select:focus,
+#kontakt-form .form-check-input:focus { border-color: var(--green); box-shadow: 0 0 0 0.2rem rgba(79, 107, 69, 0.25); }
+#kontakt-form .form-check-input:checked { background-color: var(--green); border-color: var(--green); }
+#kontakt-form button { font-family: inherit; font-size: 1rem; cursor: pointer; }
+
 /* ---------- Hero ---------- */
 .hero-grid {
   display: grid;
@@ -419,6 +448,8 @@ h3 { font-size: 1.25rem; }
 @media (max-width: 767.98px) {
   .grid-kawy { grid-template-columns: 1fr; }
   .stats, .timeline { grid-template-columns: 1fr; }
+  .kontakt-grid { grid-template-columns: 1fr; gap: 2rem; }
+  .mapa { height: 220px; }
   .timeline li:nth-child(n+2) { margin-top: 0.5rem; }
   .nav-toggle { display: flex; }
 

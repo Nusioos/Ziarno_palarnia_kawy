@@ -5,6 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Kontakt – Palarnia Ziarno</title>
   <meta name="description" content="Palarnia Ziarno – kawa specialty palona na miejscu we Wrocławiu.">
+  <meta name="theme-color" content="#4a2c1a">
+  <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
@@ -31,11 +33,76 @@
   </header>
 
   <main id="main">
-    <section class="page-head"><div class="container"><h1>Kontakt</h1></div></section>
-    <section class="section" aria-labelledby="napisz-title">
+    <section class="page-head" aria-labelledby="kontakt-h1">
       <div class="container">
-        <h2 id="napisz-title">Napisz do nas</h2>
-        <!-- TODO (etap 4): formularz kontaktowy + dane i mapa -->
+        <h1 id="kontakt-h1">Kontakt</h1>
+        <p class="lead-text">Masz pytanie o kawę, warsztaty lub rezerwację większej grupy? Napisz do nas.</p>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="napisz-title">
+      <div class="container kontakt-grid">
+        <div>
+          <h2 id="napisz-title">Napisz do nas</h2>
+          <div class="alert alert-success d-none" id="kontakt-ok" role="status">Dziękujemy za wiadomość! Odpowiemy najszybciej, jak się da.</div>
+          <form class="needs-validation" id="kontakt-form" data-success="kontakt-ok" novalidate>
+            <div class="row g-3">
+              <div class="col-md-6">
+                <label for="k-imie" class="form-label">Imię</label>
+                <input type="text" class="form-control" id="k-imie" name="imie" autocomplete="given-name" required>
+                <div class="invalid-feedback">Podaj imię.</div>
+              </div>
+              <div class="col-md-6">
+                <label for="k-email" class="form-label">E-mail</label>
+                <input type="email" class="form-control" id="k-email" name="email" autocomplete="email" required>
+                <div class="invalid-feedback">Podaj poprawny adres e-mail.</div>
+              </div>
+              <div class="col-12">
+                <label for="k-temat" class="form-label">Temat</label>
+                <select class="form-select" id="k-temat" name="temat" required>
+                  <option value="" selected disabled>Wybierz…</option>
+                  <option>Pytanie o kawę</option>
+                  <option>Rezerwacja grupy</option>
+                  <option>Warsztaty parzenia</option>
+                  <option>Współpraca</option>
+                </select>
+                <div class="invalid-feedback">Wybierz temat wiadomości.</div>
+              </div>
+              <div class="col-12">
+                <label for="k-wiadomosc" class="form-label">Wiadomość</label>
+                <textarea class="form-control" id="k-wiadomosc" name="wiadomosc" rows="5" minlength="10" required></textarea>
+                <div class="invalid-feedback">Napisz wiadomość (min. 10 znaków).</div>
+              </div>
+              <div class="col-12">
+                <div class="form-check">
+                  <input class="form-check-input" type="checkbox" id="k-zgoda" name="zgoda" required>
+                  <label class="form-check-label" for="k-zgoda">Zgadzam się na przetwarzanie danych w celu odpowiedzi na wiadomość.</label>
+                  <div class="invalid-feedback">Zgoda jest wymagana.</div>
+                </div>
+              </div>
+              <div class="col-12">
+                <button type="submit" class="btn-ziarno">Wyślij wiadomość</button>
+              </div>
+            </div>
+          </form>
+        </div>
+
+        <aside aria-labelledby="dane-title">
+          <h2 id="dane-title">Znajdź nas</h2>
+          <address>
+            <strong>Palarnia Ziarno</strong><br>
+            ul. Przykładowa 12, Wrocław<br>
+            <a href="mailto:kontakt@ziarno.pl">kontakt@ziarno.pl</a><br>
+            <a href="tel:+48123456789">+48 123 456 789</a>
+          </address>
+          <h3>Godziny otwarcia</h3>
+          <dl class="godziny">
+            <div><dt>Poniedziałek – piątek</dt><dd>8:00 – 18:00</dd></div>
+            <div><dt>Sobota – niedziela</dt><dd>9:00 – 16:00</dd></div>
+          </dl>
+          <iframe class="mapa" title="Mapa dojazdu do palarni Ziarno we Wrocławiu" loading="lazy"
+            src="https://www.openstreetmap.org/export/embed.html?bbox=17.0200%2C51.1050%2C17.0440%2C51.1150&amp;layer=mapnik&amp;marker=51.1100%2C17.0320"></iframe>
+        </aside>
       </div>
     </section>
   </main>

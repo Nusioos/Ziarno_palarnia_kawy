@@ -5,6 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Palarnia kawy Ziarno – strona główna</title>
   <meta name="description" content="Palarnia Ziarno – kawa specialty palona na miejscu we Wrocławiu.">
+  <meta name="theme-color" content="#4a2c1a">
+  <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
@@ -96,7 +98,7 @@
       <div class="container">
         <h2 id="rezerwacja-title">Zarezerwuj stolik</h2>
         <div class="alert alert-success d-none" id="rezerwacja-ok" role="status">Dziękujemy! Rezerwacja została wysłana, odezwiemy się, by ją potwierdzić.</div>
-        <form class="needs-validation" id="rezerwacja-form" novalidate>
+        <form class="needs-validation" id="rezerwacja-form" data-success="rezerwacja-ok" novalidate>
           <div class="row g-3">
             <div class="col-md-6">
               <label for="imie" class="form-label">Imię</label>

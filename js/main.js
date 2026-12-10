@@ -10,26 +10,24 @@ if (toggle && links) {
   });
 }
 
-// Formularz rezerwacji: walidacja Bootstrap + komunikat po wysłaniu
-const form = document.getElementById('rezerwacja-form');
-
-if (form) {
-  const dateInput = document.getElementById('data');
+// Formularze Bootstrap (rezerwacja, kontakt): walidacja + komunikat po wysłaniu
+document.querySelectorAll('form.needs-validation').forEach((form) => {
+  const dateInput = form.querySelector('input[type="date"]');
   if (dateInput) dateInput.min = new Date().toISOString().split('T')[0];
 
   form.addEventListener('submit', (event) => {
     event.preventDefault();
     if (!form.checkValidity()) {
       form.classList.add('was-validated');
+      form.querySelector(':invalid')?.focus();
       return;
     }
     form.classList.remove('was-validated');
     form.reset();
-    const ok = document.getElementById('rezerwacja-ok');
-    ok.classList.remove('d-none');
-    ok.focus?.();
+    const ok = document.getElementById(form.dataset.success);
+    if (ok) ok.classList.remove('d-none');
   });
-}
+});
 
 // Menu: filtrowanie kart wg kategorii
 const filterButtons = document.querySelectorAll('.filter-btn');
