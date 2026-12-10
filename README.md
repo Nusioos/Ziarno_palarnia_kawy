@@ -3,21 +3,27 @@
 Projekt indywidualny na zajęcia **Techniki WWW**.
 Strona wizytówka palarni kawy specialty „Ziarno” (Wrocław).
 
-> **Status:** etap 1 – w repozytorium znajdują się wyłącznie **mock-upy** (desktop + mobile).
-> Kod strony (HTML / CSS / Bootstrap) zostanie dodany w kolejnym etapie.
+> **Status:** strona gotowa – 4 podstrony (HTML / CSS / Bootstrap / JS) oraz mock-upy (desktop + mobile).
 
 ---
 
 ## Podstrony
 
-| Podstrona | Plik (docelowo) | Zawartość |
+| Podstrona | Plik | Zawartość |
 |---|---|---|
-| Strona główna | `index.html` | hero z przyciskami CTA, polecane ziarna, „Nasza historia”, formularz rezerwacji stolika |
-| Menu | `menu.html` | filtry kategorii (Wszystkie / Espresso / Filtr / Blendy), siatka kart kaw, modal ze szczegółami |
+| Strona główna | `index.html` | hero z przyciskami CTA, polecane ziarna (3 karty), „Nasza historia”, formularz rezerwacji stolika |
+| Menu | `menu.html` | filtry kategorii (Wszystkie / Espresso / Filtr / Uniwersalne), siatka 6 kart kaw, modal ze szczegółami |
 | O nas | `o-nas.html` | opis palarni, statystyki (12 krajów, 6 lat, 800 kg), oś czasu „Nasza droga” |
-| Kontakt | `kontakt.html` | formularz kontaktowy, mapa dojazdu, dane i godziny otwarcia |
+| Kontakt | `kontakt.html` | formularz kontaktowy, dane i godziny otwarcia, mapa dojazdu |
 
 Wspólne elementy na każdej podstronie: nawigacja (logo + 4 linki, na mobile hamburger), nagłówek podstrony, stopka (opis, godziny, kontakt).
+
+---
+
+## Jak uruchomić
+
+Projekt jest statyczny – wystarczy otworzyć `index.html` w przeglądarce (lub użyć rozszerzenia **Live Server** w VS Code).
+Bootstrap 5.3.3 i czcionki Google (Playfair Display, Inter) ładują się z CDN, więc potrzebny jest internet.
 
 ---
 
@@ -59,39 +65,62 @@ Pierwotny opis pomysłu: [`docs/zalozenia-projektu.png`](docs/zalozenia-projektu
 - **Layout:** Grid na karty produktów, Flexbox w nawigacji i stopce.
 - **Bootstrap:** formularz rezerwacji stolika, modal ze szczegółami kawy.
 - **CSS:** ciepła paleta (brąz, krem, zieleń), `::before` jako dekoracyjna linia pod nagłówkami, `transition` na kartach po najechaniu.
-- **Typografia:** nagłówki szeryfowe, tekst bezszeryfowy.
+- **Typografia:** nagłówki szeryfowe (Playfair Display), tekst bezszeryfowy (Inter).
+
+### Paleta kolorów
+
+| Kolor | Hex | Zastosowanie |
+|---|---|---|
+| Brąz | `#4a2c1a` | nawigacja, stopka, nagłówki |
+| Krem | `#f6efe3` | tło strony |
+| Krem ciemny | `#ebdfca` | tła sekcji naprzemiennych |
+| Zieleń | `#4f6b45` | przyciski, akcenty, ceny |
+| Złoto | `#d9b77e` | aktywny link, fokus, kropki osi czasu |
+
+Kolory zdefiniowane jako zmienne CSS (`:root` w `css/style.css`).
 
 ---
 
 ## Wymagania z zajęć – checklista
 
 ### Budowanie strony
-- [ ] Spójność, pragmatyczność i intuicyjność (min. 2 podstrony – planowane 4)
-- [ ] Responsywność (desktop / mobile, hamburger w nawigacji na małych ekranach)
-- [ ] Flexbox lub Grid w CSS
-- [ ] Dostępność (kontrast kolorów, `alt` w obrazkach, etykiety formularzy, obsługa klawiaturą, `aria-*` w modalu i menu)
+- [x] Spójność, pragmatyczność i intuicyjność (4 podstrony, wspólna nawigacja, stopka, przyciski i karty)
+- [x] Responsywność (desktop / mobile, hamburger w nawigacji na małych ekranach, siatka 3 → 2 → 1 kolumna)
+- [x] Flexbox lub Grid w CSS (Flexbox: nawigacja, stopka, historia, filtry; Grid: karty, hero, statystyki, oś czasu, układ Kontaktu)
+- [x] Dostępność (kontrast kolorów, `alt` w obrazkach, etykiety formularzy, obsługa klawiaturą, `aria-*` w modalu i menu)
 
 ### HTML
-- [ ] Hierarchiczna struktura nagłówków (`h1`, `h2`, `h3`…)
-- [ ] Semantyczny HTML (`header`, `nav`, `main`, `section`, `article`, `footer`)
+- [x] Hierarchiczna struktura nagłówków (`h1`, `h2`, `h3`…)
+- [x] Semantyczny HTML (`header`, `nav`, `main`, `section`, `article`, `aside`, `footer`, `address`, `dl`, `ol`)
 
 ### CSS
-- [ ] Dziedziczenie + różne połączenia selektorów
-- [ ] Zdjęcia i grafiki we właściwych miejscach (+ atrybut `alt`)
-- [ ] Spójna paleta kolorów (zmienne CSS)
-- [ ] Pseudoklasy (`:hover`) i `transition`
-- [ ] Zróżnicowana stylizacja tekstu (czcionki, waga, rozmiar)
+- [x] Dziedziczenie + różne połączenia selektorów (potomkowe, dzieci `>`, atrybutowe, `:nth-child`, `:focus-within`, klasy łączone)
+- [x] Zdjęcia i grafiki we właściwych miejscach (+ atrybut `alt`)
+- [x] Spójna paleta kolorów (zmienne CSS)
+- [x] Pseudoklasy (`:hover`) i `transition` (nawigacja, przyciski, karty, filtry)
+- [x] Zróżnicowana stylizacja tekstu (czcionki, waga, rozmiar)
 
 ### Bootstrap
-- [ ] Formularz (rezerwacja stolika, kontakt)
-- [ ] Pop-up / modal (szczegóły kawy)
+- [x] Formularz (rezerwacja stolika, kontakt) – siatka `row`/`col`, `form-control`, `form-select`, walidacja
+- [x] Pop-up / modal (szczegóły kawy)
 
 ### Dodatkowo
-- [ ] Pseudoelementy `::before` / `::after` (linia pod nagłówkami)
+- [x] Pseudoelementy `::before` (linia pod nagłówkami) i `::after` (kropki na osi czasu)
 
 ---
 
-## Planowana struktura repozytorium (po dodaniu kodu)
+## Dostępność
+
+- język strony (`lang="pl"`), link „Przejdź do treści”, widoczny fokus klawiatury
+- atrybuty `alt` przy wszystkich obrazach, etykiety `label` powiązane z polami formularzy
+- `aria-current` w nawigacji, `aria-expanded` w menu mobilnym, `aria-pressed` i `aria-live` przy filtrach w Menu
+- modal Bootstrap z `aria-labelledby`, mapa z atrybutem `title`
+- kontrast tekstu min. 4,5:1 (np. tekst/krem 14,3:1, biały/zieleń 6,0:1)
+- `prefers-reduced-motion` wyłącza animacje
+
+---
+
+## Struktura repozytorium
 
 ```
 ziarno/
@@ -102,12 +131,20 @@ ziarno/
 ├── css/
 │   └── style.css
 ├── js/
-│   └── main.js          # filtry w menu (opcjonalnie)
-├── img/                 # zdjęcia kaw, palarni, baristy
-├── mockups/             # mock-upy (etap 1)
+│   └── main.js          # menu mobilne, filtry w Menu, modal, walidacja formularzy
+├── img/                 # zdjęcia kaw, palarni, favicon
+├── mockups/             # mock-upy
 ├── docs/
 └── README.md
 ```
+
+---
+
+## Uwagi
+
+- Formularze (rezerwacja, kontakt) walidują dane po stronie przeglądarki; nie wysyłają ich na serwer.
+- Dane kontaktowe i adres są przykładowe.
+- Zdjęcia: *(uzupełnij autora i źródło, np. Unsplash / Pexels)*
 
 ## Autor
 
