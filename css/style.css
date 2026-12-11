@@ -84,6 +84,33 @@ h3 { font-size: 1.25rem; }
 /* ---------- Podstrony: nagłówek ---------- */
 .lead-text { margin: 0.5rem 0 0; font-size: 1.125rem; max-width: 36rem; }
 
+/* ---------- Okruszki (breadcrumb) ---------- */
+.okruszki { margin-bottom: 0.75rem; font-size: 0.875rem; }
+
+.okruszki ol {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.okruszki li + li::before {
+  content: "›";
+  margin-right: 0.4rem;
+  color: var(--brown-light);
+}
+
+.okruszki a {
+  color: var(--brown);
+  text-underline-offset: 3px;
+  transition: color var(--transition);
+}
+
+.okruszki a:hover { color: var(--green); }
+.okruszki [aria-current="page"] { font-weight: 600; }
+
 /* ---------- Menu: filtry ---------- */
 .filters { display: flex; flex-wrap: wrap; gap: 0.6rem; margin-bottom: 1.75rem; }
 
