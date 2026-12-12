@@ -2,9 +2,6 @@
 
 Projekt indywidualny na zajęcia **Techniki WWW**.
 Strona wizytówka palarni kawy specialty „Ziarno” (Wrocław).
-
-> **Status:** strona gotowa – 4 podstrony (HTML / CSS / Bootstrap / JS) oraz mock-upy (desktop + mobile).
-
 ---
 
 ## Podstrony
@@ -106,17 +103,6 @@ Kolory zdefiniowane jako zmienne CSS (`:root` w `css/style.css`).
 
 ### Dodatkowo
 - [x] Pseudoelementy `::before` (linia pod nagłówkami) i `::after` (kropki na osi czasu)
-
----
-
-## Dostępność
-
-- język strony (`lang="pl"`), link „Przejdź do treści”, widoczny fokus klawiatury
-- atrybuty `alt` przy wszystkich obrazach, etykiety `label` powiązane z polami formularzy
-- `aria-current` w nawigacji, `aria-expanded` w menu mobilnym, `aria-pressed` i `aria-live` przy filtrach w Menu
-- modal Bootstrap z `aria-labelledby`, mapa z atrybutem `title`
-- kontrast tekstu min. 4,5:1 (np. tekst/krem 14,3:1, biały/zieleń 6,0:1)
-- `prefers-reduced-motion` wyłącza animacje
 
 ---
 
