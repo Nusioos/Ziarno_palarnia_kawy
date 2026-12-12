@@ -1,7 +1,3 @@
-/* ==========================================================
-   Palarnia Ziarno – style bazowe (etap 2: fundamenty)
-   ========================================================== */
-
 /* ---------- Zmienne: paleta i typografia ---------- */
 :root {
   --brown: #4a2c1a;
@@ -57,7 +53,7 @@ h1, h2, h3 {
   color: var(--brown);
   line-height: 1.15;
 }
-
+/*font sizes types*/
 h1 { font-size: clamp(2.25rem, 5vw, 3.5rem); }
 h2 { font-size: clamp(1.75rem, 3.5vw, 2.125rem); }
 h3 { font-size: 1.25rem; }
